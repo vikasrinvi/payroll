@@ -1,0 +1,51 @@
+# Branch rules for pull requests:
+#  - All work is branched from `main` and comes back to `main` by a pull request.
+#  - No pull request is made from `master`.
+#  - Only `main` goes into `master`, and only by the users in MASTER_MERGERS (Sanjeev).
+# Make this check "Required" on `main` and `master` in GitHub → Settings → Rules, so a failing PR cannot be merged.
+name: Branch rules
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+env:
+  # GitHub logins allowed to open a main → master pull request (comma separated).
+  MASTER_MERGERS: Sanjeev-sbab
+
+jobs:
+  branch-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source and target branch
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          echo "Pull request: $HEAD → $BASE by $AUTHOR"
+
+          if [ "$HEAD" = "master" ] && [ "$HEAD_REPO" = "$REPO" ]; then
+            echo "::error::A pull request cannot be made from master. Branch from main and open the pull request into main."
+            exit 1
+          fi
+
+          if [ "$BASE" = "master" ]; then
+            if [ "$HEAD" != "main" ] || [ "$HEAD_REPO" != "$REPO" ]; then
+              echo "::error::Only main can go into master. Open your pull request into main."
+              exit 1
+            fi
+            allowed=0
+            IFS=',' read -ra users <<< "$MASTER_MERGERS"
+            for user in "${users[@]}"; do
+              if [ "$(echo "$user" | xargs)" = "$AUTHOR" ]; then allowed=1; fi
+            done
+            if [ "$allowed" -ne 1 ]; then
+              echo "::error::Only $MASTER_MERGERS can open a pull request from main into master."
+              exit 1
+            fi
+          fi
+
+          echo "Branch rules OK."

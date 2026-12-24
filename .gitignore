@@ -1,0 +1,19 @@
+/node_modules
+/public/hot
+/public/storage
+# Files uploaded in the app (profile photos, logo…) and local scratch files stay on this machine.
+/public/uploads/
+/tmp/
+/storage/*.key
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+*.tmp
+/.tmp
+/.tmp/
+/storage/app/task-files

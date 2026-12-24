@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-label="Baidyanath payroll workspace">
+  <rect width="720" height="420" rx="24" fill="#fffaf6"/>
+  <circle cx="602" cy="82" r="56" fill="#ffe4dd"/>
+  <circle cx="118" cy="335" r="68" fill="#e7f7ee"/>
+  <path d="M107 95c72-54 157-70 255-48 79 18 154 72 204 143 43 62 26 137-43 162-57 21-131-4-204-10-76-6-152 14-210-28-67-49-64-172-2-219Z" fill="#f2fbf6"/>
+  <rect x="112" y="98" width="330" height="212" rx="18" fill="#ffffff" stroke="#e7dfe0"/>
+  <rect x="138" y="128" width="146" height="18" rx="9" fill="#d93d2f"/>
+  <rect x="138" y="165" width="248" height="12" rx="6" fill="#e8e6ee"/>
+  <rect x="138" y="191" width="206" height="12" rx="6" fill="#e8e6ee"/>
+  <rect x="138" y="232" width="82" height="40" rx="10" fill="#e8f7ef"/>
+  <rect x="238" y="232" width="82" height="40" rx="10" fill="#fff0ec"/>
+  <rect x="338" y="232" width="64" height="40" rx="10" fill="#eef3ff"/>
+  <text x="154" y="257" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#258c55">₹</text>
+  <text x="254" y="257" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#d93d2f">HR</text>
+  <text x="353" y="257" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#7367f0">PF</text>
+  <g transform="translate(470 118)">
+    <circle cx="74" cy="62" r="50" fill="#fff4f1" stroke="#d93d2f" stroke-width="4"/>
+    <path d="M74 20c22 23 22 56 0 84-22-28-22-61 0-84Z" fill="#258c55"/>
+    <path d="M74 104c-22-17-35-37-38-60 25 3 45 24 38 60Z" fill="#3ab46b"/>
+    <path d="M74 104c22-17 35-37 38-60-25 3-45 24-38 60Z" fill="#3ab46b"/>
+  </g>
+  <rect x="452" y="278" width="134" height="44" rx="12" fill="#d93d2f"/>
+  <text x="483" y="306" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Payroll</text>
+  <path d="M612 272c-18 36-18 70 0 102 18-32 18-66 0-102Z" fill="#258c55"/>
+  <path d="M617 333c26-11 43-28 51-51-28 3-50 20-51 51Z" fill="#3ab46b"/>
+  <path d="M607 333c-26-11-43-28-51-51 28 3 50 20 51 51Z" fill="#3ab46b"/>
+</svg>
